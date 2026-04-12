@@ -56,7 +56,7 @@
 	];
 
 	let submitting = $state(false);
-	let onboardingState = $derived<CreateOrganizationFormData>({
+	let onboardingState = $state<CreateOrganizationFormData>({
 		name: '',
 		description: '',
 		logo: undefined,

@@ -1,8 +1,11 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help
+.PHONY: help dev backend-dev backend-build backend-format backend-tidy backend-test backend-test-verbose backend-test-coverage frontend-dev frontend-lint frontend-lint-fix frontend-format frontend-typecheck frontend-test frontend-test-watch frontend-build infra-start infra-dev infra-stop stripe-listen
 help: ## Show this help message
 	@echo "Available commands:"
+	@echo ""
+	@echo "Development:"
+	@echo "  make dev                      - Run frontend, backend, and stripe listener in parallel with mprocs"
 	@echo ""
 	@echo "Backend:"
 	@echo "  make backend-dev              - Run a dev backend server"
@@ -56,7 +59,7 @@ backend-test-coverage:
 	cd backend; TEST=true go test -cover ./...
 
 frontend-dev:
-	cd frontend; npm run dev 
+	cd frontend; npm run dev
 
 frontend-lint:
 	cd frontend; npm run lint
@@ -78,6 +81,12 @@ frontend-test-watch:
 
 frontend-build:
 	cd frontend; npm run build
+
+dev:
+	mprocs \
+		"make frontend-dev" \
+		"make backend-dev" \
+		"make stripe-listen"
 
 infra-start:
 	docker compose up -d
