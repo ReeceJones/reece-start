@@ -31,7 +31,7 @@ Starter kit for building B2B applications using Stripe connect. It is based on S
 - Structured logging
 - Railway deployment template
 - Posthog integration
-
+AAAAA
 ## Getting started
 
 ```
